@@ -8,6 +8,7 @@ import { render } from './render.mjs';
 const assets = new Map([
   ['/style.css', 'text/css; charset=utf-8'],
   ['/menu.js', 'text/javascript; charset=utf-8'],
+  ['/market-demo.js', 'text/javascript; charset=utf-8'],
   ['/brand.svg', 'image/svg+xml'],
   ['/market.svg', 'image/svg+xml']
 ]);
@@ -162,4 +163,5 @@ export function createApp({ env = process.env, fetchEmail = fetch } = {}) {
     }
   });
 }
+
 
