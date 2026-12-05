@@ -8,7 +8,9 @@ import { render } from './render.mjs';
 const assets = new Map([
   ['/style.css', 'text/css; charset=utf-8'],
   ['/menu.js', 'text/javascript; charset=utf-8'],
-  ['/market-demo.js', 'text/javascript; charset=utf-8'],
+  ['/market-chart.html', 'text/html; charset=utf-8'],
+  ['/market-rates.html', 'text/html; charset=utf-8'],
+  ['/widget.css', 'text/css; charset=utf-8'],
   ['/brand.svg', 'image/svg+xml'],
   ['/market.svg', 'image/svg+xml']
 ]);
@@ -129,7 +131,7 @@ export function createApp({ env = process.env, fetchEmail = fetch } = {}) {
   }
 
   return createServer({ requestTimeout: 15000, headersTimeout: 10000, maxHeaderSize: 8192 }, async (req, res) => {
-    res.setHeader('Content-Security-Policy', "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self'; style-src 'self'; script-src 'self'");
+    res.setHeader('Content-Security-Policy', "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self'; form-action 'self'; img-src 'self'; style-src 'self'; script-src 'self'");
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
@@ -147,6 +149,10 @@ export function createApp({ env = process.env, fetchEmail = fetch } = {}) {
       }
       if (path === '/healthz') return respond(res, 200, 'OK', 'text/plain; charset=utf-8');
       if (assets.has(path)) {
+        if (path === '/market-chart.html' || path === '/market-rates.html') {
+          res.setHeader('Content-Security-Policy', "default-src 'none'; base-uri 'none'; frame-ancestors 'self'; frame-src https://www.tradingview-widget.com https://s.tradingview.com; form-action 'none'; script-src https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline'");
+          res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+        }
         const body = staticAssets[path];
         res.setHeader('Cache-Control', 'public, max-age=3600');
         return respond(res, 200, body, assets.get(path));
@@ -163,5 +169,6 @@ export function createApp({ env = process.env, fetchEmail = fetch } = {}) {
     }
   });
 }
+
 
 

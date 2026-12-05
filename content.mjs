@@ -63,7 +63,7 @@ export const pages = {
   '/faq': { title: 'Frequently Asked Questions', description: 'Find answers about AMA FUNDZ, educational content, contact channels and site capabilities.', intro: 'Answers about AMA FUNDZ, its resources and how to get in touch.', content: faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('') },
   '/contact': { title: 'Contact Us', description: 'Send a business or educational inquiry to AMA FUNDZ through the contact page.', intro: 'Use the form for business inquiries or questions about our educational content.' },
   '/privacy': { title: 'Privacy Policy', description: 'Learn what information the AMA FUNDZ contact form processes and why.', intro: 'Draft pending confirmation of the responsible business, contact information and retention practices.', content:
-    section('Information processed', p('The contact form requests your name, email address, subject and message. The application uses limited, short-lived network identifiers in memory to reduce abuse. This site includes no marketing trackers.')) +
+    section('Information processed', p('The contact form requests your name, email address, subject and message. The application uses limited, short-lived network identifiers in memory to reduce abuse. The homepage embeds TradingView market widgets. Loading a widget connects your browser to TradingView, which receives standard connection data and may use browser storage under its own <a href="https://www.tradingview.com/privacy-policy/">privacy policy</a>.')) +
     section('Purpose and delivery', p('Contact information is used to route and respond to inquiries. When configured, the form sends the submission to the company inbox through Resend. The application does not maintain a contact-message database. Hosting and email providers may process data in delivering the service.')) +
     section('Retention and requests', p('The company must confirm retention periods and procedures for privacy requests before launch.') + facts([['Responsible business', company.legalName], ['Privacy inquiries and retention', company.privacy], ['Effective date', 'Pending — to be supplied']]))
   },
@@ -73,3 +73,4 @@ export const pages = {
     section('Availability and contact', p('Content and availability may change. For questions about these draft terms, use the <a href="/contact">contact page</a>.') + facts([['Responsible business', company.legalName], ['Effective date and jurisdiction', company.terms]]))
   }
 };
+
